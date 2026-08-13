@@ -1,6 +1,6 @@
 <div align="center">
 
-  <h1>📝 DevNotes</h1>
+  <h1>📝 Django Blog App</h1>
   <p><strong>A full-stack Django blogging platform designed to seamlessly publish, manage, and share technical posts.</strong></p>
 
   <p>
@@ -59,8 +59,8 @@ Follow these steps to run the project locally on your machine:
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/themiyamadushanka/django-members-app.git](https://github.com/themiyamadushanka/django-members-app.git)
-cd django-members-app
+git clone [https://github.com/themiyamadushanka/django-blog-app.git](https://github.com/themiyamadushanka/django-blog-app.git)
+cd django-blog-app
 
 ```
 
@@ -135,8 +135,4 @@ python manage.py migrate
 
 Distributed under the **MIT License**. See `LICENSE` for more information.
 
-```
 
-Would you like help setting up a section for screenshots or adding specific instructions for creating a Django superuser account for the Admin Menu?
-
-```
