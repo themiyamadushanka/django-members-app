@@ -10,7 +10,7 @@ from .models import Table
 def detail(request,id):
     print(id)
     myid = Table.objects.get(id=id)
-    templates = loader.get_template('hello1.html')
+    templates = loader.get_template('detail.html')
     context = {
         'myids' : myid,
         }

@@ -173,7 +173,11 @@
                 {{x.text}}
                 <a href="detail/{{x.id}}" class="read-more">Read More</a>
             </div>
-        </div>{% endfor %}
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <p>No blog posts available.</p>
+        {% endfor %}
     </div>
     
 </body>
