@@ -17,7 +17,7 @@
   </p>
 
   <p>
-    <a href="http://127.0.0.1:8000/">🌐 Live Demo</a> •
+    <a href="https://themiyamadushanka.pythonanywhere.com">🌐 Live Demo</a> •
     <a href="https://github.com/themiyamadushanka/django-members-app/issues">🐛 Report Bug</a> •
     <a href="https://github.com/themiyamadushanka/django-members-app/issues">💡 Request Feature</a>
   </p>
