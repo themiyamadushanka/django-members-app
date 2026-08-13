@@ -58,7 +58,7 @@ Follow these steps to run the project locally on your machine:
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/themiyamadushanka/django-blog-app.git](https://github.com/themiyamadushanka/django-blog-app.git)
+git clone https://github.com/themiyamadushanka/django-blog-app.git
 cd django-blog-app
 
 ```
