@@ -4,9 +4,15 @@
   <p><strong>A full-stack Django blogging platform designed to seamlessly publish, manage, and share technical posts.</strong></p>
 
   <p>
-    <a href="https://github.com/themiyamadushanka/django-members-app/stargazers"><img src="https://img.shields.io/github/stars/themiyamadushanka/django-members-app?style=for-the-badge&color=007acc" alt="Stars"></a>
-    <a href="https://github.com/themiyamadushanka/django-members-app/network/members"><img src="https://img.shields.io/github/forks/themiyamadushanka/django-members-app?style=for-the-badge&color=007acc" alt="Forks"></a>
-    <a href="https://github.com/themiyamadushanka/django-members-app/blob/main/LICENSE"><img src="https://img.shields.io/github/license/themiyamadushanka/django-members-app?style=for-the-badge&color=007acc" alt="License"></a>
+    <a href="https://github.com/themiyamadushanka/django-members-app/stargazers">
+    <img src="https://img.shields.io/github/stars/themiyamadushanka/django-members-app?style=for-the-badge&color=007acc&cache=0" alt="Stars">
+  </a>
+  <a href="https://github.com/themiyamadushanka/django-members-app/network/members">
+    <img src="https://img.shields.io/github/forks/themiyamadushanka/django-members-app?style=for-the-badge&color=007acc&cache=0" alt="Forks">
+  </a>
+  <a href="https://github.com/themiyamadushanka/django-members-app/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/LICENSE-MIT-007acc?style=for-the-badge" alt="License">
+  </a>
   </p>
 
   <p>
