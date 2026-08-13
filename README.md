@@ -35,7 +35,6 @@
 ## ✨ Core Features
 
 - ✍️ **Create Blog Posts:** Easily compose and publish new posts via a secure, intuitive form (`/add`).
-- ✏️ **Edit & Delete Posts:** Full CRUD functionality allowing authors and admins to update or remove posts.
 - 🛡️ **Admin Menu:** Centralized administrative control panel for user management and site oversight.
 - 📱 **Responsive Feed:** Mobile-first card layout that neatly displays all active blog posts.
 - 🔍 **Dynamic Reading Views:** Dedicated pages for individual articles, dynamically routed via unique database IDs (`/detail/<id>`).
