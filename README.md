@@ -1,8 +1,3 @@
-Here is a clean, modern, and structured `README.md` code tailored for your repository. It fixes the unformatted inline text, includes HTML styling for the header/badges, and incorporates the new **Admin Menu** and **Edit & Delete** features.
-
-Copy and paste the code block below directly into your `README.md` file on GitHub:
-
-```html
 <div align="center">
 
   <h1>📝 DevNotes</h1>
@@ -29,7 +24,7 @@ Copy and paste the code block below directly into your `README.md` file on GitHu
 
 </div>
 
----
+
 
 ## 📌 Overview
 
