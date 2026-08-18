@@ -1,0 +1,988 @@
+/* ============================================
+   BLOG ADMIN — Premium Dark Theme
+   Custom CSS override for Django Admin
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ===== CSS Variables ===== */
+:root {
+    --primary: #ffffff;
+    --primary-fg: #000000;
+    --accent: #ffffff;
+    --bg-body: #0a0a0a;
+    --bg-surface: #111111;
+    --bg-card: #161616;
+    --bg-input: #1a1a1a;
+    --bg-hover: #1e1e1e;
+    --bg-selected: #222222;
+    --border: #222222;
+    --border-light: #2a2a2a;
+    --border-focus: #444444;
+    --text: #f0f0f0;
+    --text-secondary: #999999;
+    --text-muted: #666666;
+    --text-dim: #444444;
+    --success: #4ade80;
+    --error: #f87171;
+    --warning: #fbbf24;
+    --info: #60a5fa;
+    --link: #e0e0e0;
+    --link-hover: #ffffff;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+    --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== Global Reset ===== */
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    background: var(--bg-body) !important;
+    color: var(--text) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-body); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* ===== Links ===== */
+a:link, a:visited {
+    color: var(--link) !important;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--link-hover) !important;
+}
+
+/* ============================================
+   HEADER / TOP BAR
+   ============================================ */
+#header {
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0 24px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-shadow: none !important;
+    color: var(--text) !important;
+}
+
+#header a:link, #header a:visited {
+    color: var(--text-secondary) !important;
+}
+
+#header a:hover {
+    color: var(--text) !important;
+}
+
+#branding {
+    float: none !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#branding h1 {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#branding h1 a:link, #branding h1 a:visited {
+    color: var(--text) !important;
+}
+
+#user-tools {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: var(--text-muted) !important;
+}
+
+#user-tools a {
+    font-weight: 500 !important;
+    border-radius: var(--radius-xs) !important;
+    padding: 4px 10px !important;
+    transition: var(--transition) !important;
+}
+
+#user-tools a:hover {
+    background: var(--bg-hover) !important;
+}
+
+/* ============================================
+   BREADCRUMBS
+   ============================================ */
+div.breadcrumbs {
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+    padding: 10px 24px !important;
+    font-weight: 400 !important;
+}
+
+div.breadcrumbs a {
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+}
+
+div.breadcrumbs a:hover {
+    color: var(--text) !important;
+}
+
+/* ============================================
+   MAIN CONTENT AREA
+   ============================================ */
+#content {
+    padding: 32px 24px !important;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#content h1 {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+    color: var(--text) !important;
+    margin-bottom: 4px !important;
+}
+
+#content h2 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: var(--text) !important;
+    letter-spacing: -0.3px !important;
+}
+
+#content-main {
+    max-width: 100%;
+}
+
+/* ============================================
+   MODULE / CARDS
+   ============================================ */
+.module {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    margin-bottom: 20px !important;
+    overflow: hidden;
+    box-shadow: var(--shadow) !important;
+}
+
+.module h2, .module caption {
+    background: var(--bg-surface) !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 14px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+}
+
+/* ============================================
+   DASHBOARD / APP LIST
+   ============================================ */
+#content-main .app-blog.module,
+.module.app-blog {
+    border-radius: var(--radius) !important;
+}
+
+/* Dashboard columns */
+.dashboard #content-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* App modules on dashboard */
+.app-label, .section {
+    color: var(--text) !important;
+}
+
+/* Model links in dashboard */
+#content-main a.section:link,
+#content-main a.section:visited {
+    font-weight: 500 !important;
+}
+
+table {
+    width: 100%;
+}
+
+/* Model row in app module */
+.module table tr {
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.module table tr:last-child {
+    border-bottom: none;
+}
+
+.module table tr:hover {
+    background: var(--bg-hover) !important;
+}
+
+.module table th {
+    padding: 12px 20px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    color: var(--text-muted) !important;
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.module table td {
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+}
+
+.module table td a {
+    font-weight: 500 !important;
+}
+
+/* Add / Change links */
+.module td a.addlink,
+.module td a.changelink,
+.addlink, .changelink, .viewlink {
+    color: var(--text-secondary) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+}
+
+.module td a.addlink:hover,
+.module td a.changelink:hover,
+.addlink:hover, .changelink:hover, .viewlink:hover {
+    color: var(--text) !important;
+}
+
+/* ============================================
+   CHANGE LIST / DATA TABLE
+   ============================================ */
+#changelist {
+    background: transparent !important;
+}
+
+#changelist-filter {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 16px 20px !important;
+}
+
+#changelist-filter h2 {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: var(--text-muted) !important;
+    padding: 0 0 12px !important;
+    margin: 0 0 12px !important;
+    border-bottom: 1px solid var(--border) !important;
+    background: transparent !important;
+}
+
+#changelist-filter h3 {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+    margin: 12px 0 6px !important;
+}
+
+#changelist-filter li {
+    list-style: none !important;
+    padding: 4px 8px !important;
+    border-radius: var(--radius-xs) !important;
+    margin: 2px 0 !important;
+}
+
+#changelist-filter li:hover {
+    background: var(--bg-hover) !important;
+}
+
+#changelist-filter li.selected {
+    background: var(--bg-selected) !important;
+    font-weight: 600 !important;
+}
+
+#changelist-filter li.selected a {
+    color: var(--text) !important;
+}
+
+/* Results table */
+#result_list {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+}
+
+#result_list thead th {
+    background: var(--bg-surface) !important;
+    color: var(--text-muted) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 12px 16px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+}
+
+#result_list thead th a {
+    color: var(--text-muted) !important;
+}
+
+#result_list thead th a:hover {
+    color: var(--text) !important;
+}
+
+#result_list thead th.sorted {
+    background: var(--bg-selected) !important;
+}
+
+#result_list tbody tr {
+    transition: var(--transition);
+}
+
+#result_list tbody tr:nth-child(odd) {
+    background: var(--bg-card) !important;
+}
+
+#result_list tbody tr:nth-child(even) {
+    background: var(--bg-surface) !important;
+}
+
+#result_list tbody tr:hover {
+    background: var(--bg-hover) !important;
+}
+
+#result_list tbody td {
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    color: var(--text-secondary) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+#result_list tbody td a {
+    font-weight: 500 !important;
+}
+
+#result_list tbody td a:link,
+#result_list tbody td a:visited {
+    color: var(--text) !important;
+}
+
+/* ============================================
+   TOOLBAR / SEARCH / ACTIONS
+   ============================================ */
+#toolbar, #changelist-search {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 0 16px !important;
+}
+
+#searchbar, #changelist-search #searchbar {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-family: 'Outfit', sans-serif !important;
+    transition: var(--transition) !important;
+    outline: none !important;
+}
+
+#searchbar:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.04) !important;
+}
+
+#searchbar::placeholder {
+    color: var(--text-dim) !important;
+}
+
+/* Actions bar */
+.actions {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 12px 16px !important;
+    margin-bottom: 16px !important;
+}
+
+.actions label {
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+}
+
+.actions select {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-xs) !important;
+    color: var(--text) !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    font-family: 'Outfit', sans-serif !important;
+    outline: none !important;
+}
+
+.actions select:focus {
+    border-color: var(--border-focus) !important;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.submit-row {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 16px 20px !important;
+    margin: 20px 0 !important;
+    overflow: visible !important;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+.button, a.button,
+button {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    padding: 10px 22px !important;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--border) !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+}
+
+/* Default / primary button */
+.submit-row input.default,
+input.default,
+.button.default {
+    background: var(--primary) !important;
+    color: var(--primary-fg) !important;
+    border: none !important;
+}
+
+.submit-row input.default:hover,
+input.default:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 24px rgba(255,255,255,0.12) !important;
+}
+
+/* Regular button */
+input[type="submit"],
+.button, a.button {
+    background: var(--bg-card) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+input[type="submit"]:hover,
+.button:hover, a.button:hover {
+    background: var(--bg-hover) !important;
+    border-color: var(--border-light) !important;
+}
+
+/* Danger / delete button */
+.submit-row .deletelink,
+.deletelink, a.deletelink,
+.button.cancel-link {
+    background: transparent !important;
+    color: var(--error) !important;
+    border: 1px solid rgba(248, 113, 113, 0.3) !important;
+}
+
+.submit-row .deletelink:hover,
+.deletelink:hover, a.deletelink:hover {
+    background: rgba(248, 113, 113, 0.1) !important;
+    border-color: var(--error) !important;
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+.form-row {
+    padding: 14px 20px !important;
+    border-bottom: 1px solid var(--border) !important;
+    transition: var(--transition);
+}
+
+.form-row:hover {
+    background: rgba(255,255,255,0.015) !important;
+}
+
+.form-row label {
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.form-row .help, .form-row .helptext,
+.help {
+    color: var(--text-dim) !important;
+    font-size: 12px !important;
+}
+
+/* Text inputs */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+textarea,
+select,
+.vTextField, .vIntegerField, .vURLField {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    font-family: 'Outfit', sans-serif !important;
+    outline: none !important;
+    transition: var(--transition) !important;
+    -webkit-appearance: none !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.04) !important;
+    background: var(--bg-hover) !important;
+}
+
+textarea {
+    min-height: 120px !important;
+    line-height: 1.6 !important;
+    resize: vertical !important;
+}
+
+/* Checkboxes */
+input[type="checkbox"] {
+    accent-color: var(--primary) !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* Select dropdowns */
+select {
+    cursor: pointer !important;
+}
+
+/* ============================================
+   CALENDAR / DATE WIDGETS
+   ============================================ */
+.calendarbox, .clockbox {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.calendar td a {
+    color: var(--text-secondary) !important;
+    border-radius: var(--radius-xs) !important;
+}
+
+.calendar td a:hover {
+    background: var(--bg-hover) !important;
+    color: var(--text) !important;
+}
+
+.calendar td.selected a {
+    background: var(--primary) !important;
+    color: var(--primary-fg) !important;
+}
+
+/* ============================================
+   MESSAGES / ALERTS
+   ============================================ */
+.messagelist {
+    padding: 0 24px !important;
+    margin-top: 12px !important;
+}
+
+.messagelist li {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 14px 20px !important;
+    margin-bottom: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--text) !important;
+}
+
+.messagelist li.success {
+    border-left: 3px solid var(--success) !important;
+}
+
+.messagelist li.error {
+    border-left: 3px solid var(--error) !important;
+}
+
+.messagelist li.warning {
+    border-left: 3px solid var(--warning) !important;
+}
+
+.messagelist li.info {
+    border-left: 3px solid var(--info) !important;
+}
+
+/* ============================================
+   ERROR LIST / FORM ERRORS
+   ============================================ */
+.errorlist li {
+    color: var(--error) !important;
+    font-size: 13px !important;
+}
+
+.errors, .errornote {
+    background: rgba(248, 113, 113, 0.08) !important;
+    border: 1px solid rgba(248, 113, 113, 0.3) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--error) !important;
+    padding: 12px 16px !important;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+.paginator {
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+    padding: 16px 0 !important;
+    border-top: 1px solid var(--border) !important;
+}
+
+.paginator a:link, .paginator a:visited {
+    padding: 6px 12px !important;
+    border-radius: var(--radius-xs) !important;
+    border: 1px solid var(--border) !important;
+    background: var(--bg-card) !important;
+    color: var(--text-secondary) !important;
+}
+
+.paginator a:hover {
+    background: var(--bg-hover) !important;
+    color: var(--text) !important;
+}
+
+/* ============================================
+   INLINE GROUPS
+   ============================================ */
+.inline-group {
+    background: transparent !important;
+}
+
+.inline-group .tabular fieldset.module {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden;
+}
+
+.inline-related h3 {
+    background: var(--bg-surface) !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+}
+
+/* ============================================
+   OBJECT TOOLS (action links)
+   ============================================ */
+.object-tools {
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+}
+
+.object-tools li {
+    margin-left: 8px !important;
+}
+
+.object-tools a, .object-tools a:link {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-secondary) !important;
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    transition: var(--transition) !important;
+}
+
+.object-tools a:hover {
+    background: var(--bg-hover) !important;
+    border-color: var(--border-light) !important;
+    color: var(--text) !important;
+}
+
+.object-tools a.addlink {
+    background: var(--primary) !important;
+    color: var(--primary-fg) !important;
+    border-color: var(--primary) !important;
+}
+
+.object-tools a.addlink:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(255,255,255,0.1) !important;
+}
+
+/* ============================================
+   RELATED WIDGET WRAPPER
+   ============================================ */
+.related-widget-wrapper {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.related-widget-wrapper .related-lookup,
+.related-widget-wrapper .change-related,
+.related-widget-wrapper .add-related,
+.related-widget-wrapper .delete-related {
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+}
+
+.related-widget-wrapper .related-lookup:hover,
+.related-widget-wrapper .change-related:hover,
+.related-widget-wrapper .add-related:hover,
+.related-widget-wrapper .delete-related:hover {
+    opacity: 1;
+}
+
+/* ============================================
+   LOGIN PAGE
+   ============================================ */
+body.login {
+    background: var(--bg-body) !important;
+}
+
+body.login #container {
+    background: transparent !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+}
+
+body.login #header {
+    background: transparent !important;
+    border: none !important;
+    height: auto !important;
+    padding: 0 !important;
+    display: block !important;
+    text-align: center !important;
+    margin-bottom: 32px !important;
+}
+
+body.login #header h1 {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+
+body.login #content-main {
+    width: 100%;
+    max-width: 400px;
+}
+
+body.login #content {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 36px !important;
+    box-shadow: var(--shadow-lg) !important;
+    width: 400px;
+    max-width: 90vw;
+}
+
+body.login .submit-row {
+    background: transparent !important;
+    border: none !important;
+    padding: 16px 0 0 !important;
+    margin: 0 !important;
+}
+
+body.login .submit-row input {
+    width: 100% !important;
+    padding: 14px 24px !important;
+    font-size: 15px !important;
+    background: var(--primary) !important;
+    color: var(--primary-fg) !important;
+    border: none !important;
+}
+
+body.login .submit-row input:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 24px rgba(255,255,255,0.12) !important;
+}
+
+/* ============================================
+   RECENTLY ACTIONS SIDEBAR
+   ============================================ */
+#recent-actions-module {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+}
+
+#recent-actions-module h2 {
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: var(--text-muted) !important;
+}
+
+#recent-actions-module li {
+    border-bottom: 1px solid var(--border) !important;
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+}
+
+#recent-actions-module li:last-child {
+    border-bottom: none !important;
+}
+
+/* ============================================
+   MISC OVERRIDES
+   ============================================ */
+/* Remove default Django admin colors from sortable headers */
+table thead th .text span {
+    padding: 0 !important;
+}
+
+/* Object history */
+#change-history table {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden;
+}
+
+/* Footer */
+#footer {
+    background: transparent !important;
+    border-top: 1px solid var(--border) !important;
+    color: var(--text-dim) !important;
+    padding: 16px 24px !important;
+    font-size: 12px !important;
+}
+
+/* Fieldsets */
+fieldset {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    margin-bottom: 16px !important;
+}
+
+fieldset h2, fieldset .collapse-toggle {
+    color: var(--text) !important;
+}
+
+/* Stacked inline */
+.inline-related {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    margin-bottom: 12px !important;
+    overflow: hidden;
+}
+
+/* Help text */
+.help-tooltip, .selector-available h2, .selector-chosen h2 {
+    color: var(--text-muted) !important;
+}
+
+/* Responsive sidebar toggle */
+#toggle-nav-sidebar {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-xs) !important;
+    color: var(--text-muted) !important;
+    transition: var(--transition) !important;
+}
+
+#toggle-nav-sidebar:hover {
+    background: var(--bg-hover) !important;
+    color: var(--text) !important;
+}
+
+/* Nav sidebar */
+#nav-sidebar {
+    background: var(--bg-surface) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+#nav-sidebar .module th {
+    background: var(--bg-card) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+#nav-sidebar .module td {
+    border-bottom: 1px solid var(--border) !important;
+}
+
+#nav-sidebar .module caption {
+    background: var(--bg-card) !important;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+.module,
+#result_list,
+.messagelist li,
+#content h1 {
+    animation: fadeIn 0.4s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.module:nth-child(2) { animation-delay: 0.05s; }
+.module:nth-child(3) { animation-delay: 0.1s; }
+.module:nth-child(4) { animation-delay: 0.15s; }

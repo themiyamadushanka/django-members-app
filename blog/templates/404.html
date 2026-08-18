@@ -3,269 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Page Not Found</title>
+    <title>Blog — 404</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #000000;
+            --dark-grey: #161616;
+            --mid-grey: #1e1e1e;
+            --border: #222222;
+            --white: #ffffff;
+            --off-white: #e8e8e8;
+            --muted: #888888;
+            --dim: #555555;
+            --faint: #333333;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Outfit', sans-serif;
+            background: var(--black);
+            color: var(--white);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 40px;
-            padding: 60px 40px;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
-            width: 100%;
-            backdrop-filter: blur(10px);
-        }
-
-        .phone-frame {
-            background: #000;
-            border-radius: 50px;
-            padding: 12px;
-            margin: 0 auto 40px;
-            width: 280px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            position: relative;
-        }
-
-        .phone-notch {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 120px;
-            height: 25px;
-            background: #000;
-            border-radius: 0 0 20px 20px;
-            z-index: 10;
-        }
-
-        .screen {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 40px;
-            height: 560px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
-            position: relative;
         }
 
-        .animated-icon {
-            width: 120px;
-            height: 120px;
+        /* ===== Animated Grid ===== */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grid-bg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .grid-line {
+            stroke: var(--border);
+            stroke-width: 0.5;
+            opacity: 0.4;
+        }
+
+        /* Animated dot on grid intersections */
+        .grid-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--white);
+            border-radius: 50%;
+            opacity: 0;
+            animation: dotBlink 5s ease-in-out infinite;
+        }
+
+        @keyframes dotBlink {
+            0%, 40%, 100% { opacity: 0; }
+            20% { opacity: 0.8; }
+        }
+
+        /* ===== Content ===== */
+        .error-wrapper {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            padding: 40px;
+        }
+
+        /* Oversized 404 */
+        .big-404 {
+            font-size: clamp(120px, 20vw, 220px);
+            font-weight: 900;
+            line-height: 0.85;
+            letter-spacing: -8px;
             margin-bottom: 20px;
             position: relative;
-            animation: bounce 2s ease-in-out infinite;
+            animation: num-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        .circle {
+        @keyframes num-enter {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Scan line effect */
+        .big-404::after {
+            content: '';
             position: absolute;
+            top: 0; left: -10%; right: -10%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        .error-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--dim);
+            background: var(--dark-grey);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 4px;
+            margin-bottom: 32px;
+            animation: fadeUp 0.6s ease 0.2s both;
+        }
+
+        .error-tag .status-dot {
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
+            background: #ef4444;
+            animation: statusPulse 2s ease-in-out infinite;
         }
 
-        .circle1 {
-            width: 120px;
-            height: 120px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            animation: pulse 2s ease-in-out infinite;
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
 
-        .circle2 {
-            width: 100px;
-            height: 100px;
-            border: 2px solid rgba(255, 255, 255, 0.5);
-            top: 10px;
-            left: 10px;
-            animation: spin 3s linear infinite;
-        }
-
-        .circle3 {
-            width: 80px;
-            height: 80px;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            top: 20px;
-            left: 20px;
-            animation: pulse 2s ease-in-out infinite reverse;
-        }
-
-        .error-code {
-            color: white;
-            font-size: 48px;
+        .error-heading {
+            font-size: 24px;
             font-weight: 700;
-            margin-top: 30px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            animation: fadeInDown 0.6s ease;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            animation: fadeUp 0.6s ease 0.3s both;
         }
 
-        .error-text {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 16px;
-            margin-top: 15px;
-            animation: fadeInUp 0.6s ease 0.1s both;
+        .error-desc {
+            font-size: 15px;
+            color: var(--dim);
+            max-width: 380px;
+            margin: 0 auto 44px;
+            line-height: 1.65;
+            font-weight: 400;
+            animation: fadeUp 0.6s ease 0.35s both;
         }
 
-        .description {
-            color: #333;
-            font-size: 16px;
-            margin: 30px 0;
-            line-height: 1.6;
-            animation: fadeIn 0.8s ease 0.2s both;
-        }
-
-        .button-group {
+        /* ===== Buttons ===== */
+        .btn-group {
             display: flex;
-            gap: 15px;
-            margin-top: 30px;
+            gap: 12px;
             justify-content: center;
             flex-wrap: wrap;
-            animation: fadeIn 0.8s ease 0.4s both;
+            animation: fadeUp 0.6s ease 0.4s both;
         }
 
         .btn {
             padding: 14px 32px;
-            border: none;
-            border-radius: 25px;
-            font-size: 16px;
+            border-radius: 10px;
+            font-size: 14px;
             font-weight: 600;
+            font-family: 'Outfit', sans-serif;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            letter-spacing: 0.2px;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            background: var(--white);
+            color: var(--black);
         }
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+            box-shadow: 0 12px 40px rgba(255,255,255,0.12);
         }
 
-        .btn-secondary {
-            background: rgba(102, 126, 234, 0.1);
-            color: #667eea;
-            border: 2px solid #667eea;
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
         }
 
-        .btn-secondary:hover {
-            background: rgba(102, 126, 234, 0.2);
+        .btn-ghost:hover {
+            color: var(--white);
+            border-color: var(--dim);
             transform: translateY(-3px);
         }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+        .btn-ghost:active { transform: translateY(0); }
+
+        /* ===== Terminal-style info ===== */
+        .terminal-box {
+            margin-top: 48px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--faint);
+            text-align: left;
+            max-width: 340px;
+            margin-left: auto;
+            margin-right: auto;
+            background: var(--dark-grey);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            animation: fadeUp 0.6s ease 0.5s both;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.8; }
+        .terminal-line {
+            margin-bottom: 4px;
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        .terminal-line .key { color: var(--dim); }
+        .terminal-line .val { color: var(--muted); }
 
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 40px 25px;
-            }
-
-            .error-code {
-                font-size: 36px;
-            }
-
-            .description {
-                font-size: 14px;
-            }
-
-            .btn {
-                padding: 12px 28px;
-                font-size: 14px;
-            }
+        /* === Responsive === */
+        @media (max-width: 480px) {
+            .big-404 { letter-spacing: -4px; }
+            .btn { padding: 12px 24px; font-size: 13px; }
+            .btn-group { flex-direction: column; align-items: center; }
+            .terminal-box { margin-left: 0; margin-right: 0; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="phone-frame">
-            <div class="phone-notch"></div>
-            <div class="screen">
-                <div class="animated-icon">
-                    <div class="circle circle1"></div>
-                    <div class="circle circle2"></div>
-                    <div class="circle circle3"></div>
-                </div>
-                <div class="error-code">404</div>
-                <div class="error-text">Page Not Found</div>
-            </div>
+    <!-- Grid Background -->
+    <div class="grid-bg">
+        <svg xmlns="http://www.w3.org/2000/svg">
+            <!-- Vertical lines -->
+            <line x1="20%" y1="0" x2="20%" y2="100%" class="grid-line" />
+            <line x1="40%" y1="0" x2="40%" y2="100%" class="grid-line" />
+            <line x1="60%" y1="0" x2="60%" y2="100%" class="grid-line" />
+            <line x1="80%" y1="0" x2="80%" y2="100%" class="grid-line" />
+            <!-- Horizontal lines -->
+            <line x1="0" y1="20%" x2="100%" y2="20%" class="grid-line" />
+            <line x1="0" y1="40%" x2="100%" y2="40%" class="grid-line" />
+            <line x1="0" y1="60%" x2="100%" y2="60%" class="grid-line" />
+            <line x1="0" y1="80%" x2="100%" y2="80%" class="grid-line" />
+        </svg>
+    </div>
+
+    <!-- Content -->
+    <div class="error-wrapper" id="error-wrapper">
+        <div class="big-404">404</div>
+
+        <div class="error-tag">
+            <span class="status-dot"></span>
+            NOT FOUND
         </div>
 
-        <div class="description">
-            Oops! The page you're looking for doesn't exist or has been moved. Let's get you back on track!
+        <h1 class="error-heading">Page not found</h1>
+        <p class="error-desc">The resource you requested could not be located. It may have been moved or deleted.</p>
+
+        <div class="btn-group">
+            <a href="/" class="btn btn-primary" id="home-btn">← Go Home</a>
+            <a href="javascript:history.back()" class="btn btn-ghost" id="back-btn">Go Back</a>
         </div>
 
-        <div class="button-group">
-            <a href="/" class="btn btn-primary">Go Home</a>
-            <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+        <div class="terminal-box">
+            <div class="terminal-line"><span class="key">status:</span> <span class="val">404</span></div>
+            <div class="terminal-line"><span class="key">message:</span> <span class="val">resource not found</span></div>
+            <div class="terminal-line"><span class="key">path:</span> <span class="val" id="current-path">/unknown</span></div>
+            <div class="terminal-line"><span class="key">time:</span> <span class="val" id="current-time">—</span></div>
         </div>
     </div>
 
     <script>
-        // Add interactive ripple effect on button click
-        document.querySelectorAll('.btn').forEach(button => {
-            button.addEventListener('click', function(e) {
-                const ripple = document.createElement('span');
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
+        // Set current path and time
+        document.getElementById('current-path').textContent = window.location.pathname;
+        document.getElementById('current-time').textContent = new Date().toISOString().slice(0, 19) + 'Z';
 
-                ripple.style.width = ripple.style.height = size + 'px';
-                ripple.style.left = x + 'px';
-                ripple.style.top = y + 'px';
-                ripple.classList.add('ripple');
-
-                this.appendChild(ripple);
-
-                setTimeout(() => ripple.remove(), 600);
-            });
-        });
+        // Random dot blinks on grid intersections
+        const gridBg = document.querySelector('.grid-bg');
+        function spawnDot() {
+            const dot = document.createElement('div');
+            dot.className = 'grid-dot';
+            dot.style.left = (Math.random() * 80 + 10) + '%';
+            dot.style.top = (Math.random() * 80 + 10) + '%';
+            dot.style.animationDelay = (Math.random() * 3) + 's';
+            dot.style.animationDuration = (3 + Math.random() * 4) + 's';
+            gridBg.appendChild(dot);
+            setTimeout(() => dot.remove(), 7000);
+        }
+        setInterval(spawnDot, 800);
+        for (let i = 0; i < 5; i++) setTimeout(spawnDot, i * 200);
     </script>
 </body>
 </html>

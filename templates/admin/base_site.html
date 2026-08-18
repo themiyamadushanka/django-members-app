@@ -1,0 +1,339 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} — Blog Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'blog/css/admin_custom.css' %}">
+<style>
+/* ============================================
+   BLOG ADMIN — Premium Dark Theme (Embedded)
+   ============================================ */
+:root {
+    --primary: #ffffff;
+    --primary-fg: #000000;
+    --accent: #ffffff;
+    --bg-body: #0a0a0a;
+    --bg-surface: #111111;
+    --bg-card: #161616;
+    --bg-input: #1a1a1a;
+    --bg-hover: #1e1e1e;
+    --bg-selected: #222222;
+    --border: #222222;
+    --border-light: #2a2a2a;
+    --border-focus: #444444;
+    --text: #f0f0f0;
+    --text-secondary: #999999;
+    --text-muted: #666666;
+    --text-dim: #444444;
+    --success: #4ade80;
+    --error: #f87171;
+    --warning: #fbbf24;
+    --info: #60a5fa;
+    --link: #e0e0e0;
+    --link-hover: #ffffff;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+    --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    background: var(--bg-body) !important;
+    color: var(--text) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+#header {
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0 24px !important;
+    height: 64px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-shadow: none !important;
+    color: var(--text) !important;
+}
+
+#header a:link, #header a:visited { color: var(--text-secondary) !important; }
+#header a:hover { color: var(--text) !important; }
+
+#branding { float: none !important; display: flex !important; align-items: center !important; }
+#branding h1 { font-size: 16px !important; font-weight: 600 !important; letter-spacing: 0.5px !important; margin: 0 !important; }
+
+#user-tools { font-size: 13px !important; font-weight: 400 !important; color: var(--text-muted) !important; }
+#user-tools a { font-weight: 500 !important; border-radius: var(--radius-xs) !important; padding: 4px 10px !important; transition: var(--transition) !important; }
+#user-tools a:hover { background: var(--bg-hover) !important; }
+
+div.breadcrumbs {
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+    padding: 10px 24px !important;
+}
+div.breadcrumbs a { color: var(--text-secondary) !important; font-weight: 500 !important; }
+div.breadcrumbs a:hover { color: var(--text) !important; }
+
+#content { padding: 32px 24px !important; max-width: 1200px; margin: 0 auto; }
+#content h1 { font-size: 28px !important; font-weight: 700 !important; letter-spacing: -0.5px !important; color: var(--text) !important; margin-bottom: 8px !important; }
+#content h2 { font-size: 18px !important; font-weight: 600 !important; color: var(--text) !important; }
+
+.module {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    margin-bottom: 20px !important;
+    overflow: hidden;
+    box-shadow: var(--shadow) !important;
+}
+.module h2, .module caption {
+    background: var(--bg-surface) !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 14px 20px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+}
+
+.module table tr { border-bottom: 1px solid var(--border); transition: var(--transition); }
+.module table tr:last-child { border-bottom: none; }
+.module table tr:hover { background: var(--bg-hover) !important; }
+.module table th {
+    padding: 12px 20px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+    color: var(--text-muted) !important;
+    background: var(--bg-surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+.module table td {
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+}
+
+.addlink, .changelink, .viewlink, .module td a.addlink, .module td a.changelink {
+    color: var(--text-secondary) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+}
+.addlink:hover, .changelink:hover, .viewlink:hover { color: var(--text) !important; }
+
+#result_list {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+}
+#result_list thead th {
+    background: var(--bg-surface) !important;
+    color: var(--text-muted) !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 12px 16px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+}
+#result_list thead th a { color: var(--text-muted) !important; }
+#result_list thead th a:hover { color: var(--text) !important; }
+#result_list tbody tr:nth-child(odd) { background: var(--bg-card) !important; }
+#result_list tbody tr:nth-child(even) { background: var(--bg-surface) !important; }
+#result_list tbody tr:hover { background: var(--bg-hover) !important; }
+#result_list tbody td {
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    color: var(--text-secondary) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+#result_list tbody td a:link, #result_list tbody td a:visited { color: var(--text) !important; }
+
+#changelist-filter {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 16px 20px !important;
+}
+#changelist-filter h2 {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: var(--text-muted) !important;
+    border-bottom: 1px solid var(--border) !important;
+    background: transparent !important;
+    padding: 0 0 12px !important;
+}
+
+#searchbar {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-family: 'Outfit', sans-serif !important;
+    outline: none !important;
+}
+#searchbar:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.04) !important;
+}
+
+.actions {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 12px 16px !important;
+    margin-bottom: 16px !important;
+}
+.actions select {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-xs) !important;
+    color: var(--text) !important;
+    padding: 8px 12px !important;
+}
+
+.submit-row {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 16px 20px !important;
+    margin: 20px 0 !important;
+}
+input[type="submit"], input[type="button"], .button, a.button, button {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 10px 22px !important;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--border) !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+    background: var(--bg-card) !important;
+    color: var(--text) !important;
+}
+input[type="submit"]:hover, .button:hover, a.button:hover {
+    background: var(--bg-hover) !important;
+    border-color: var(--border-light) !important;
+}
+.submit-row input.default, input.default, .button.default {
+    background: var(--primary) !important;
+    color: var(--primary-fg) !important;
+    border: none !important;
+}
+.submit-row input.default:hover, input.default:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 24px rgba(255,255,255,0.12) !important;
+}
+
+.form-row {
+    padding: 14px 20px !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+.form-row label {
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+input[type="text"], input[type="password"], input[type="email"], input[type="number"], textarea, select, .vTextField {
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text) !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    font-family: 'Outfit', sans-serif !important;
+    outline: none !important;
+    transition: var(--transition) !important;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.04) !important;
+    background: var(--bg-hover) !important;
+}
+textarea { min-height: 120px !important; line-height: 1.6 !important; }
+
+.object-tools a, .object-tools a:link {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-secondary) !important;
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+}
+.object-tools a.addlink {
+    background: var(--primary) !important;
+    color: var(--primary-fg) !important;
+    border-color: var(--primary) !important;
+}
+
+.messagelist li {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 14px 20px !important;
+    margin-bottom: 8px !important;
+    color: var(--text) !important;
+}
+.messagelist li.success { border-left: 3px solid var(--success) !important; }
+.messagelist li.error { border-left: 3px solid var(--error) !important; }
+
+#nav-sidebar {
+    background: var(--bg-surface) !important;
+    border-right: 1px solid var(--border) !important;
+}
+#nav-sidebar .module th, #nav-sidebar .module caption {
+    background: var(--bg-card) !important;
+}
+#nav-sidebar .module td { border-bottom: 1px solid var(--border) !important; }
+
+#toggle-nav-sidebar {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-muted) !important;
+}
+
+#footer {
+    background: transparent !important;
+    border-top: 1px solid var(--border) !important;
+    color: var(--text-dim) !important;
+    padding: 16px 24px !important;
+    font-size: 12px !important;
+}
+</style>
+{% endblock %}
+
+{% block branding %}
+<div style="display:flex;align-items:center;gap:10px;">
+    <span style="width:10px;height:10px;background:#fff;border-radius:50%;display:inline-block;"></span>
+    <h1 id="site-name">
+        <a href="{% url 'admin:index' %}" style="color:#f0f0f0!important;text-decoration:none;font-weight:700;letter-spacing:0.5px;">
+            Blog Admin
+        </a>
+    </h1>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

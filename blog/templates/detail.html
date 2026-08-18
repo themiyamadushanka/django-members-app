@@ -3,101 +3,520 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Article</title>
+    <meta name="description" content="Read the full article by {{ myids.name }}.">
+    <title>Blog — {{ myids.name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #000000;
+            --off-black: #0c0c0c;
+            --dark-grey: #161616;
+            --mid-grey: #1e1e1e;
+            --border: #222222;
+            --border-light: #2a2a2a;
+            --white: #ffffff;
+            --off-white: #e8e8e8;
+            --muted: #888888;
+            --dim: #555555;
+            --faint: #333333;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
-            background-color: #f5f5f7;
-            color: #1d1d1f;
-            line-height: 1.6;
+            font-family: 'Outfit', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 40px 20px;
+        /* ===== Reading Progress ===== */
+        .reading-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--white);
+            z-index: 200;
+            transition: width 0.05s linear;
         }
 
-        .article {
-            background: white;
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        /* ===== Top Bar ===== */
+        .topbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+            padding: 0 clamp(24px, 5vw, 80px);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
         }
 
-        .article-title {
-            font-size: 32px;
+        .topbar-inner {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dim);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover { color: var(--white); }
+
+        .back-btn::before {
+            content: '←';
+            font-size: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-btn:hover::before { transform: translateX(-4px); }
+
+        .topbar-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border);
+        }
+
+        .topbar-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--faint);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .reading-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--dim);
+            background: var(--dark-grey);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* ===== Article Hero ===== */
+        .article-hero {
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 clamp(24px, 5vw, 80px);
+            padding-bottom: 60px;
+            padding-top: 100px;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 200px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.02), transparent);
+            pointer-events: none;
+        }
+
+        /* Decorative number */
+        .hero-number {
+            position: absolute;
+            top: 80px;
+            right: clamp(24px, 5vw, 80px);
+            font-size: clamp(100px, 15vw, 200px);
+            font-weight: 900;
+            -webkit-text-stroke: 1px var(--border);
+            color: transparent;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+        }
+
+        .article-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--dim);
+            margin-bottom: 24px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .article-tag::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--dim);
+        }
+
+        .article-hero-title {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 28px;
+            animation: fadeUp 0.7s ease 0.1s both;
+        }
+
+        .author-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: fadeUp 0.7s ease 0.2s both;
+        }
+
+        .author-avatar-lg {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--mid-grey);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-weight: 700;
-            margin-bottom: 16px;
-            line-height: 1.2;
+            font-size: 18px;
+            color: var(--off-white);
         }
 
-        .article-content {
-            font-size: 16px;
+        .author-meta h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--off-white);
+        }
+
+        .author-meta span {
+            font-size: 13px;
+            color: var(--dim);
             font-weight: 400;
-            line-height: 1.8;
-            color: #424245;
-            margin-bottom: 32px;
-            word-break: break-word;
         }
 
-        .article-content p {
+        /* ===== Article Layout ===== */
+        .article-layout {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== Main Content ===== */
+        .article-main {
+            padding: 64px clamp(24px, 5vw, 80px);
+            border-right: 1px solid var(--border);
+        }
+
+        .article-body {
+            max-width: 640px;
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--muted);
+            font-weight: 400;
+            animation: fadeUp 0.6s ease 0.3s both;
+        }
+
+        .article-body p {
+            margin-bottom: 24px;
+        }
+
+        /* Drop cap effect */
+        .article-body p:first-child::first-letter {
+            float: left;
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 0.8;
+            margin-right: 12px;
+            margin-top: 6px;
+            color: var(--white);
+        }
+
+        /* ===== Sidebar ===== */
+        .article-sidebar {
+            padding: 64px 32px;
+            position: sticky;
+            top: 60px;
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            margin-bottom: 40px;
+            animation: fadeUp 0.6s ease 0.4s both;
+        }
+
+        .sidebar-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--faint);
             margin-bottom: 16px;
         }
 
-        .author-section {
-            border-top: 1px solid #e5e5e7;
-            padding-top: 24px;
+        .sidebar-author-card {
+            background: var(--dark-grey);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
         }
 
-        .author-name {
+        .sidebar-author-card .sa-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--mid-grey);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--off-white);
+            margin-bottom: 14px;
+        }
+
+        .sidebar-author-card h4 {
             font-size: 14px;
             font-weight: 600;
-            color: #1d1d1f;
+            color: var(--off-white);
+            margin-bottom: 4px;
+        }
+
+        .sidebar-author-card p {
+            font-size: 12px;
+            color: var(--dim);
+        }
+
+        .sidebar-stat {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-stat:last-child { border-bottom: none; }
+
+        .sidebar-stat .stat-label {
+            font-size: 12px;
+            color: var(--dim);
+            font-weight: 500;
+        }
+
+        .sidebar-stat .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ===== Article Footer ===== */
+        .article-end {
+            padding: 48px clamp(24px, 5vw, 80px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .end-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--dark-grey);
+            border: 1px solid var(--border);
+            color: var(--off-white);
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             letter-spacing: 0.3px;
-            text-transform: uppercase;
         }
 
-        @media (max-width: 480px) {
-            .container {
-                padding: 24px 16px;
-            }
-
-            .article {
-                padding: 24px 16px;
-                border-radius: 8px;
-            }
-
-            .article-title {
-                font-size: 24px;
-                margin-bottom: 12px;
-            }
-
-            .article-content {
-                font-size: 15px;
-            }
+        .end-btn::before {
+            content: '←';
+            font-size: 16px;
+            transition: transform 0.3s ease;
         }
+
+        .end-btn:hover {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.08);
+        }
+
+        .end-btn:hover::before {
+            transform: translateX(-4px);
+        }
+
+        /* === Animations === */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === Responsive === */
+        @media (max-width: 900px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .article-main {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .article-sidebar {
+                position: static;
+                padding: 40px clamp(24px, 5vw, 80px);
+            }
+
+            .hero-number { display: none; }
+
+            .article-hero { min-height: 40vh; }
+
+            .topbar-label, .topbar-divider { display: none; }
+        }
+
+        /* === Scrollbar === */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--faint); }
     </style>
 </head>
 <body>
-    <div class="container">
-        <article class="article">
-            <h1 class="article-title">Article Title</h1>
-            
-            <div class="article-content">
-                {{ myids.text}}
+
+    <!-- Reading Progress -->
+    <div class="reading-progress" id="reading-progress"></div>
+
+    <!-- ===== TOPBAR ===== -->
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <a href="/" class="back-btn" id="back-btn">Home</a>
+                <div class="topbar-divider"></div>
+                <span class="topbar-label">Article #{{ myids.id }}</span>
+            </div>
+            <div class="topbar-right">
+                <span class="reading-time" id="read-time">— min read</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== ARTICLE HERO ===== -->
+    <section class="article-hero">
+        <div class="hero-number">{{ myids.id }}</div>
+        <div class="hero-content">
+            <div class="article-tag">Article</div>
+            <h1 class="article-hero-title">{{ myids.name }}</h1>
+            <div class="author-row">
+                <div class="author-avatar-lg">{{ myids.name|first|upper }}</div>
+                <div class="author-meta">
+                    <h3>{{ myids.name }}</h3>
+                    <span>@{{ myids.name|lower }}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ARTICLE LAYOUT ===== -->
+    <div class="article-layout">
+        <!-- Main Content -->
+        <main class="article-main">
+            <div class="article-body" id="article-body">
+                <p>{{ myids.text }}</p>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="article-sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-label">Written By</div>
+                <div class="sidebar-author-card">
+                    <div class="sa-avatar">{{ myids.name|first|upper }}</div>
+                    <h4>{{ myids.name }}</h4>
+                    <p>@{{ myids.name|lower }}</p>
+                </div>
             </div>
 
-            <div class="author-section">
-                <p class="author-name">{{ myids.name}}</p>
+            <div class="sidebar-section">
+                <div class="sidebar-label">Details</div>
+                <div class="sidebar-stat">
+                    <span class="stat-label">Article ID</span>
+                    <span class="stat-value">#{{ myids.id }}</span>
+                </div>
+                <div class="sidebar-stat">
+                    <span class="stat-label">Type</span>
+                    <span class="stat-value">Article</span>
+                </div>
+                <div class="sidebar-stat" id="word-count-row">
+                    <span class="stat-label">Words</span>
+                    <span class="stat-value" id="word-count">—</span>
+                </div>
             </div>
-        </article>
+        </aside>
     </div>
+
+    <!-- ===== ARTICLE END ===== -->
+    <footer class="article-end">
+        <a href="/" class="end-btn" id="end-btn">Back to All Articles</a>
+    </footer>
+
+    <script>
+        // Reading progress
+        const progressBar = document.getElementById('reading-progress');
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+        }, { passive: true });
+
+        // Word count + reading time
+        const body = document.getElementById('article-body');
+        const words = body.textContent.trim().split(/\s+/).length;
+        document.getElementById('word-count').textContent = words;
+        const mins = Math.max(1, Math.ceil(words / 200));
+        document.getElementById('read-time').textContent = mins + ' min read';
+    </script>
 </body>
 </html>
